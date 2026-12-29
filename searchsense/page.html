@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchSense AI</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --soft: #8882; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  form { display: flex; gap: 8px; margin: 16px 0; }
+  input, select, button { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
+  input { flex: 1; min-width: 0; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .columns { grid-template-columns: 1fr; } }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  ol { padding-left: 24px; }
+  li { margin-bottom: 14px; overflow-wrap: anywhere; }
+  li.both { background: var(--soft); border-radius: 6px; padding: 6px 8px; }
+  small { opacity: .7; }
+</style>
+</head>
+<body>
+<h1>SearchSense AI</h1>
+<small id="info">Loading</small>
+<form id="form">
+  <input id="q" aria-label="Search query" placeholder="Is it better to pay off a loan or invest?" maxlength="500" required>
+  <button>Search</button>
+</form>
+<small>Shaded results appear in both columns.</small>
+<div class="columns">
+  <section><div class="head"><select aria-label="Left method"></select><small></small></div><ol></ol></section>
+  <section><div class="head"><select aria-label="Right method"></select><small></small></div><ol></ol></section>
+</div>
+<script>
+const sections = [...document.querySelectorAll("section")];
+const query = document.getElementById("q");
+sections.forEach((section, i) => {
+  const select = section.querySelector("select");
+  for (const m of ["keyword", "semantic", "hybrid", "reranked"]) select.add(new Option(m, m));
+  select.value = ["keyword", "reranked"][i];
+  select.onchange = run;
+});
+fetch("/info").then(r => r.json()).then(d => {
+  document.getElementById("info").textContent = `Searching ${d.documents.toLocaleString()} documents (${d.dataset})`;
+});
+async function run() {
+  const q = query.value.trim();
+  if (!q) return;
+  const found = await Promise.all(sections.map(async section => {
+    const method = section.querySelector("select").value;
+    const response = await fetch("/search?" + new URLSearchParams({ q, method }));
+    return response.ok ? response.json() : { results: [], milliseconds: {}, failed: true };
+  }));
+  sections.forEach((section, i) => {
+    const other = new Set(found[1 - i].results.map(r => r.id));
+    const total = Object.values(found[i].milliseconds).reduce((a, b) => a + b, 0);
+    section.querySelector("small").textContent = found[i].failed ? "Search failed" : `${total.toFixed(0)} ms`;
+    section.querySelector("ol").replaceChildren(...found[i].results.map(r => {
+      const item = document.createElement("li");
+      if (other.has(r.id)) item.className = "both";
+      if (r.title) item.append(Object.assign(document.createElement("strong"), { textContent: r.title }), document.createElement("br"));
+      item.append(r.text);
+      return item;
+    }));
+  });
+}
+document.getElementById("form").onsubmit = event => { event.preventDefault(); run(); };
+</script>
+</body>
+</html>

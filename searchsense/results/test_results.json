@@ -1,0 +1,330 @@
+{
+  "scifact": {
+    "documents": 5183,
+    "queries": 300,
+    "settings": {
+      "rrf_k": 10,
+      "semantic_weight": 1,
+      "rerank_depth": 50,
+      "blend": 0.3
+    },
+    "results": {
+      "keyword": {
+        "MRR@10": 0.6413068783068783,
+        "NDCG@10": 0.6761883106409642,
+        "Recall@10": 0.8013333333333333,
+        "Recall@100": 0.9126666666666667
+      },
+      "semantic": {
+        "MRR@10": 0.6047248677248678,
+        "NDCG@10": 0.6450816521455776,
+        "Recall@10": 0.7833333333333333,
+        "Recall@100": 0.925
+      },
+      "hybrid": {
+        "MRR@10": 0.6876375661375661,
+        "NDCG@10": 0.722887415249512,
+        "Recall@10": 0.85,
+        "Recall@100": 0.9483333333333334
+      },
+      "reranked": {
+        "MRR@10": 0.6876283068783069,
+        "NDCG@10": 0.723242231559859,
+        "Recall@10": 0.85,
+        "Recall@100": 0.9483333333333334
+      }
+    },
+    "time per query": {
+      "keyword": {
+        "median ms": 0.47294999967562035,
+        "95th percentile ms": 0.7234200005768798
+      },
+      "semantic": {
+        "median ms": 14.35230000060983,
+        "95th percentile ms": 20.123325000531622
+      },
+      "hybrid": {
+        "median ms": 16.78459999675397,
+        "95th percentile ms": 20.288200001596127
+      },
+      "reranked": {
+        "median ms": 2353.432949999842,
+        "95th percentile ms": 2729.292570002508
+      }
+    },
+    "NDCG@10 gains with 95% interval": {
+      "semantic over keyword": [
+        -0.03110665849538666,
+        -0.06859712715330794,
+        0.006332352730915785
+      ],
+      "hybrid over semantic": [
+        0.07780576310393451,
+        0.05221551515690137,
+        0.10381168617135238
+      ],
+      "reranked over hybrid": [
+        0.0003548163103468599,
+        -0.008086558145808555,
+        0.00912835818088462
+      ],
+      "reranked over keyword": [
+        0.04705392091889473,
+        0.024693949717296004,
+        0.07004431586359046
+      ]
+    },
+    "failures": {
+      "share where semantic is better": 0.21666666666666667,
+      "share where keyword is better": 0.23333333333333334,
+      "keyword wins": [
+        {
+          "query": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+          "gap": -1.0,
+          "a relevant document": "Prevalent abnormal prion protein in human appendixes after bovine spongiform encephalopathy epizootic: large scale survey OBJECTIVES To carry out a further survey of archived appendix samples to understand better the differences between existing estimates of the prevalence of subclinical infection w"
+        },
+        {
+          "query": "Activation of PPM1D suppresses p53 function.",
+          "gap": -1.0,
+          "a relevant document": "Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer Improved sequencing technologies offer unprecedented opportunities for investigating the role of rare genetic variation in common disease. However, there are considerable challenges with respect to study design, d"
+        },
+        {
+          "query": "Crossover hot spots are not found within gene promoters in Saccharomyces cerevisiae.",
+          "gap": -1.0,
+          "a relevant document": "Mapping Meiotic Single-Strand DNA Reveals a New Landscape of DNA Double-Strand Breaks in Saccharomyces cerevisiae DNA double-strand breaks (DSBs), which are formed by the Spo11 protein, initiate meiotic recombination. Previous DSB-mapping studies have used rad50S or sae2Δ mutants, which are defectiv"
+        },
+        {
+          "query": "Insulin increases risk of severe kidney failure.",
+          "gap": -1.0,
+          "a relevant document": "Diabetes treatments and risk of amputation, blindness, severe kidney failure, hyperglycaemia, and hypoglycaemia: open cohort study in primary care OBJECTIVE To assess the risks of amputation, blindness, severe kidney failure, hyperglycaemia, and hypoglycaemia in patients with type 2 diabetes associa"
+        },
+        {
+          "query": "Ivermectin is used to treat onchocerciasis.",
+          "gap": -1.0,
+          "a relevant document": "“Rapid-Impact Interventions”: How a Policy of Integrated Control for Africa's Neglected Tropical Diseases Could Benefit the Poor Over the past two decades there have been significant achievements in the control of a handful of important human tropical infections [1]. These achievements include the s"
+        },
+        {
+          "query": "Macrolides protect against myocardial infarction.",
+          "gap": -1.0,
+          "a relevant document": "Antibiotics and risk of subsequent first-time acute myocardial infarction. CONTEXT Increasing evidence supports the hypothesis of a causal association between certain bacterial infections and increased risk of developing acute myocardial infarction. If such a causal association exists, subjects who "
+        },
+        {
+          "query": "Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.",
+          "gap": -1.0,
+          "a relevant document": "The PneuCarriage Project: A Multi-Centre Comparative Study to Identify the Best Serotyping Methods for Examining Pneumococcal Carriage in Vaccine Evaluation Studies BACKGROUND The pneumococcus is a diverse pathogen whose primary niche is the nasopharynx. Over 90 different serotypes exist, and nasoph"
+        },
+        {
+          "query": "Recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes.",
+          "gap": -1.0,
+          "a relevant document": "3D Chromosome Regulatory Landscape of Human Pluripotent Cells. In this study, we describe the 3D chromosome regulatory landscape of human naive and primed embryonic stem cells. To devise this map, we identified transcriptional enhancers and insulators in these cells and placed them within the contex"
+        }
+      ],
+      "semantic wins": [
+        {
+          "query": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+          "gap": 1.0,
+          "a relevant document": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for metastatic cancer will require clinicians to integrate this new pillar of medicine with chemotherapy, radiation, and targeted small-molecule compounds. Of equal i"
+        },
+        {
+          "query": "The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.",
+          "gap": 1.0,
+          "a relevant document": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for metastatic cancer will require clinicians to integrate this new pillar of medicine with chemotherapy, radiation, and targeted small-molecule compounds. Of equal i"
+        },
+        {
+          "query": "Silencing of Bcl2 is important for the maintenance and progression of tumors.",
+          "gap": 1.0,
+          "a relevant document": "Antiapoptotic BCL-2 is required for maintenance of a model leukemia. Resistance to apoptosis, often achieved by the overexpression of antiapoptotic proteins, is common and perhaps required in the genesis of cancer. However, it remains uncertain whether apoptotic defects are essential for tumor maint"
+        },
+        {
+          "query": "aPKCz causes tumour enhancement by affecting glutamine metabolism.",
+          "gap": 0.6989700043360187,
+          "a relevant document": "Control of Nutrient Stress-Induced Metabolic Reprogramming by PKCζ in Tumorigenesis Tumor cells have high-energetic and anabolic needs and are known to adapt their metabolism to be able to survive and keep proliferating under conditions of nutrient stress. We show that PKCζ deficiency promotes the p"
+        },
+        {
+          "query": "High dietary calcium intakes are unnecessary for prevention of secondary hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter.",
+          "gap": 0.6666666666666667,
+          "a relevant document": "Relationship between serum parathyroid hormone levels, vitamin D sufficiency, and calcium intake. CONTEXT Adequate vitamin D status for optimum bone health has received increased recognition in recent years; however, the ideal intake is not known. Serum 25-hydroxyvitamin D is the generally accepted "
+        },
+        {
+          "query": "The amount of publicly available DNA data doubles every 10 years.",
+          "gap": 0.6309297535714575,
+          "a relevant document": "The EMBL nucleotide sequence database. The EMBL Nucleotide Sequence Database (http://www.ebi.ac.uk/embl. html ) constitutes Europe's primary nucleotide sequence resource. DNA and RNA sequences are directly submitted from researchers and genome sequencing groups and collected from the scientific lite"
+        },
+        {
+          "query": "Modifying the epigenome in the brain affects the normal human aging process by affecting certain genes related to neurogenesis.",
+          "gap": 0.6309297535714575,
+          "a relevant document": "Epigenetic mechanisms in neurological disease The exploration of brain epigenomes, which consist of various types of DNA methylation and covalent histone modifications, is providing new and unprecedented insights into the mechanisms of neural development, neurological disease and aging. Traditionall"
+        },
+        {
+          "query": "Deleting Raptor reduces G-CSF levels.",
+          "gap": 0.6309297535714575,
+          "a relevant document": "Oncogenic mTOR signaling recruits myeloid-derived suppressor cells to promote tumor initiation Myeloid-derived suppressor cells (MDSCs) play critical roles in primary and metastatic cancer progression. MDSC regulation is widely variable even among patients harbouring the same type of malignancy, and"
+        }
+      ]
+    }
+  },
+  "fiqa": {
+    "documents": 57638,
+    "queries": 648,
+    "settings": {
+      "rrf_k": 10,
+      "semantic_weight": 2,
+      "rerank_depth": 50,
+      "blend": 0.5
+    },
+    "results": {
+      "keyword": {
+        "MRR@10": 0.29897731726435434,
+        "NDCG@10": 0.23849291266421294,
+        "Recall@10": 0.3000177377492192,
+        "Recall@100": 0.5382147387934425
+      },
+      "semantic": {
+        "MRR@10": 0.44512235449735443,
+        "NDCG@10": 0.36867136984071575,
+        "Recall@10": 0.44130556086574607,
+        "Recall@100": 0.7060569574458463
+      },
+      "hybrid": {
+        "MRR@10": 0.47510349304330785,
+        "NDCG@10": 0.396641201994569,
+        "Recall@10": 0.46918903712885196,
+        "Recall@100": 0.7187945627760444
+      },
+      "reranked": {
+        "MRR@10": 0.4807215118557711,
+        "NDCG@10": 0.4104065309119573,
+        "Recall@10": 0.49175547532029007,
+        "Recall@100": 0.7187945627760444
+      }
+    },
+    "time per query": {
+      "keyword": {
+        "median ms": 0.7091499974194448,
+        "95th percentile ms": 1.8238049997307813
+      },
+      "semantic": {
+        "median ms": 25.00549999967916,
+        "95th percentile ms": 31.47232999654079
+      },
+      "hybrid": {
+        "median ms": 25.835700009338325,
+        "95th percentile ms": 31.075695002436987
+      },
+      "reranked": {
+        "median ms": 2035.3106000111438,
+        "95th percentile ms": 2453.6772549974557
+      }
+    },
+    "NDCG@10 gains with 95% interval": {
+      "semantic over keyword": [
+        0.13017845717650287,
+        0.10452505451548924,
+        0.1550053924407331
+      ],
+      "hybrid over semantic": [
+        0.027969832153853246,
+        0.017086788013302906,
+        0.03920417824445991
+      ],
+      "reranked over hybrid": [
+        0.013765328917388266,
+        0.0027168467783118926,
+        0.024856973255610752
+      ],
+      "reranked over keyword": [
+        0.17191361824774437,
+        0.14966192585676893,
+        0.19394486676000555
+      ]
+    },
+    "failures": {
+      "share where semantic is better": 0.48148148148148145,
+      "share where keyword is better": 0.16358024691358025,
+      "keyword wins": [
+        {
+          "query": "Why do some companies report how well their EBITDA performed even if their overall net profit did equally well?",
+          "gap": -1.0,
+          "a relevant document": "\"EBITDA is in my opinion not a useful measure for an investor looking to buy shares on the stock market. It is more useful for private businesses open to changing their structuring, or looking to sell significant parts of their business. One of the main benefits of reporting Earnings Before Interest"
+        },
+        {
+          "query": "Freelance site with lowest commission fees?",
+          "gap": -1.0,
+          "a relevant document": "\"Your own site/business. I’m in freelancing and internet business for 15 years, 20 years IT experience. Currently i use freelance websites for cheap Asian employees, very seldom for EU/USA employees, and if only if local competition is heavily out-pricing qualified staff. Till I went \"\"limited\"\" i.e"
+        },
+        {
+          "query": "Should I always hold short term bonds till maturity?",
+          "gap": -1.0,
+          "a relevant document": "Risk is reduced but isn't zero The default risk is still there, the issuer can go bankrupt, and you can still loose all or some of your money if restructuring happens. If the bond has a callable option, the issuer can retire them  if conditions are favourable for the issuer, you can still loose some"
+        },
+        {
+          "query": "How does pre-market trading work?",
+          "gap": -1.0,
+          "a relevant document": "\"First of all, not all brokers allow trading during pre-market and post-market.  Some brokers only allow trading during the regular hours (9:30am - 4pm ET). Second of all, while you can place orders using limit orders and market orders during regular trading hours, you can only use limit orders duri"
+        },
+        {
+          "query": "Making money through CFD",
+          "gap": -0.6926396185584811,
+          "a relevant document": "\"What is being described in Longson's answer, though helpful, is perhaps more similar to a financial spread bet. Exactly like a bookmaker, the provider of a spread bet takes the other side of the bet, and is counter party to your \"\"trade\"\". A CFD is also a bet between two parties. Now, if the CFD pr"
+        },
+        {
+          "query": "financial institution wants share member break down for single member LLC",
+          "gap": -0.6845351232142712,
+          "a relevant document": "\"What exactly would the financial institution need to see to make them   comfortable with these regulations The LLC Operating Agreement. The OA should specify the member's allocation of equity, assets, income and loss, and of course - managerial powers and signature authorities. In your case - it sh"
+        },
+        {
+          "query": "What is vested stock and yearly dividends?",
+          "gap": -0.6845351232142712,
+          "a relevant document": "Vesting As you may know a stock option is the right to acquire a given amount of stock at a given price.  Actually acquiring the stock is referred to as exercising the option.  Your company is offering you options over 200,000 shares but not all of those options can be exercised immediately. Initial"
+        },
+        {
+          "query": "Warren Buffett and Charles Munger advice for small investors?",
+          "gap": -0.6309297535714575,
+          "a relevant document": "\"Warren Buffett: 'Investing Advice For You--And My Wife' (And Other Quotes Of The Week): What I advise here is essentially identical to certain instructions   I’ve laid out in my will. One bequest provides that cash will be   delivered to a trustee for my wife’s benefit…My advice to the trustee   co"
+        }
+      ],
+      "semantic wins": [
+        {
+          "query": "Where can end-of-day data be downloaded for corporate bonds?",
+          "gap": 1.0,
+          "a relevant document": "Here is one from a Bloomberg partnership, it is free. To get the end of day prices, you may need some programming done. PM me if you need help with that. Getting bond quotes and general information about a bond issue is considerably more difficult than researching a stock or a mutual fund. A major r"
+        },
+        {
+          "query": "Is it possible to buy commodity ETFs (e.g. silver) through Questrade?",
+          "gap": 1.0,
+          "a relevant document": "Questrade is a Canada based broker offering US stock exchange transactions as well. It says this right on their homepage. ETFs are traded like stocks, so the answer is yes.  Why did you think they only offered funds?"
+        },
+        {
+          "query": "Is it possible to transfer stock I already own into my Roth IRA without having to sell the stock?",
+          "gap": 1.0,
+          "a relevant document": "\"No. A deposit to an IRA must be in cash. A conversion from traditional IRA to Roth can be \"\"in kind\"\" i.e. As a stock transfer. Last, any withdrawals can also be in stock or funds.  IRS Publication 590, so important, it's now in 2 sections Part A and Part B, addresses IRA issues such as this as wel"
+        },
+        {
+          "query": "Is it possible to see option prices from the past?",
+          "gap": 1.0,
+          "a relevant document": "Yes, past option prices are available for many options, but as far as I know not for free.  You can get them from, for example, OptionMetrics.  Probably there are other providers as well, which may be cheaper for an individual or small institution. OptionMetrics data comes from the National Best Bid"
+        },
+        {
+          "query": "I don't live in America. How can I buy IPO stock of newly listed companies in the United States?",
+          "gap": 1.0,
+          "a relevant document": "First thing to consider is that getting your hands on an IPO is very difficult unless you have some serious clout. This might help a bit in that department (http://www.sec.gov/answers/ipoelig.htm) However, assuming you accept all that risk and requirements, YES - you can buy stocks of any kind in th"
+        },
+        {
+          "query": "What evidence do I need to declare tutoring income on my income tax?",
+          "gap": 1.0,
+          "a relevant document": "I have been a private tutor on and off for about 30 years, in three countries, so I understand your concerns!  I always kept records as though it was a real business - even if I only had one student I kept records of dates/times/names, and also tracked where the money went (I never spent it straight"
+        },
+        {
+          "query": "Can vet / veterinary bills be considered deductions (tax-deductible) for Income Tax purposes [Canada]?",
+          "gap": 1.0,
+          "a relevant document": "\"In the US service animals are treated like durable medical equipment from a tax POV, and some expenses can be deducted. Likewise, expenses associated with working animals are business or hobby expenses than can be deducted to a certain extent.  But pets, no. Legally they are \"\"chattels\"\" -- propert"
+        },
+        {
+          "query": "Why aren't there solutions for electronic itemized receipt for retail in-store purchases?",
+          "gap": 1.0,
+          "a relevant document": "In some stores that is done. When I shop at the Apple store or at the Farmers market the receipt is automatically sent to my email address. Why don't others do it? If the target of the itemized receipt is a credit card company they would be sending data that they spent collecting to another corporat"
+        }
+      ]
+    }
+  }
+}

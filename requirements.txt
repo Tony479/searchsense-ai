@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+bm25s==0.3.17
+faiss-cpu==1.16.1
+fastapi==0.168.3
+httpx==0.29.0
+numpy==2.5.5
+PyStemmer==3.2.1
+pytest==9.2.0
+sentence-transformers==6.3.0
+torch==2.16.0+cpu
+uvicorn==0.58.0
